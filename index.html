@@ -13,7 +13,7 @@
         import { LeafletMap, TileLayer } from "leaflet";
         import "leaflet/styles.css";
         const map = new LeafletMap("map").setView(
-          [38.98315073028607, -76.94363119824187],
+          [45, -74],
           3,
         );
         new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -33,6 +33,7 @@
           <button onclick="editDelta(1000 * 10 * 60)">10min>></button>
           <button onclick="editDelta(1000 * 60 * 60)">1hr>></button>
         </div>
+        <input type="text" id="catalogue"
       </div>
     </div>
     <script src="timesat.js"></script>

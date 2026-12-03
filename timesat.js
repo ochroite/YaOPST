@@ -1,4 +1,15 @@
 var offset = 0;
+var osm = "";
+
+function get_osm(catalogue_id) {
+  // Attempt to get an osm value from the celestrack db
+  //celestrak.org/NORAD/elements/gp.php?{QUERY}=VALUE[&FORMAT=VALUE]
+  https: url =
+    "https://celestrak.org/NORAD/elements/gp.php?CATNR=" +
+    catalogue_id.toUpperCase() +
+    "&FORMAT=JSON-PRETTY";
+  alert("Target url is: ", url);
+}
 
 function editDelta(amount) {
   offset += amount;
@@ -14,4 +25,4 @@ function updateClock() {
 }
 
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock, 100);
