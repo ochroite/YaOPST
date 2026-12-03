@@ -10,7 +10,7 @@ async function get_osm(catalogue_id) {
     // Check in browser first
     if (localStorage.getItem(catalogue_id) != null) {
         // Ideally long term should also have an expirey value)
-        omm = localStorage.getItem(catalogue_id);
+        omm = JSON.parse(localStorage.getItem(catalogue_id));
         console.log('Cache hit');
         return;
     }
@@ -36,7 +36,7 @@ async function get_osm(catalogue_id) {
             2
         );*/
         // Set value in cache
-        localStorage.setItem(catalogue_id, omm);
+        localStorage.setItem(catalogue_id, JSON.stringify(await omm, null, 2));
     } catch (error) {
         alert(
             'Could not fetch celestrack data; check internet connection and catalogue id, as well as if conenction is blocked'
@@ -47,11 +47,13 @@ async function get_osm(catalogue_id) {
 function last_pos() {
     // Get the current position for the timestamp and the omm data provided
     // Similear to the documentation for sattelite.js
-    const satrecFromOmm = satellite.json2satrec(omm);
+    console.log(omm[0]);
+    const satrecFromOmm = satellite.json2satrec(omm[0]);
     positionAndVelocity = satellite.propagate(
-        satrec,
+        satrecFromOmm,
         new Date(Date.now() + offset)
     );
+    console.log(positionAndVelocity['position']);
 }
 
 function lookup_button() {
@@ -84,3 +86,10 @@ setInterval(updateClock, 100);
 // Set to auto refresh location every 500ms
 setInterval(last_pos, 500);
 get_osm(25544);
+
+
+// Hacky but it works
+// Export to window
+window.lookup_button = lookup_button;
+window.editDelta = editDelta;
+window.resetDelta = resetDelta;

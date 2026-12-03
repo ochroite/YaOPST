@@ -1,27 +1,27 @@
 {
-  "name": "yaopst",
-  "version": "1.0.0",
-  "description": "Yet another orbital prediction software tool",
-  "homepage": "https://github.com/ochroite/YaOPST#readme",
-  "bugs": {
-    "url": "https://github.com/ochroite/YaOPST/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ochroite/YaOPST.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "devDependencies": {
-    "satellite.js": "^7.2.0",
-    "vite": "^8.4.1"
-  },
-  "dependencies": {
-    "leaflet": "^2.0.0-beta.5"
-  }
+    "name": "yaopst",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Yet another orbital prediction software tool",
+    "homepage": "https://github.com/ochroite/YaOPST#readme",
+    "bugs": {
+        "url": "https://github.com/ochroite/YaOPST/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ochroite/YaOPST.git"
+    },
+    "license": "ISC",
+    "author": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "devDependencies": {
+        "satellite.js": "^7.2.0",
+        "vite": "^8.4.1"
+    },
+    "dependencies": {
+        "leaflet": "^2.0.0-beta.5"
+    }
 }
