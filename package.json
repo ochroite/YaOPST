@@ -47,6 +47,7 @@
 	},
 	"dependencies": {
 		"@fontsource-variable/open-sans": "^5.3.0",
+		"leaflet": "^1.9.4",
 		"sveaflet": "^0.1.5"
 	}
 }
