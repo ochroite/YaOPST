@@ -33,7 +33,13 @@
           <button onclick="editDelta(1000 * 10 * 60)">10min>></button>
           <button onclick="editDelta(1000 * 60 * 60)">1hr>></button>
         </div>
-        <input type="text" id="catalogue"
+        <div class="left-right centre">
+        <label for="catalogue">NORAD Catalogue ID:</label><br>
+        <input type="text" id="catalogue">
+        <button onclick="lookup_button()">
+            Search
+        </button>
+        </div>
       </div>
     </div>
     <script src="timesat.js"></script>

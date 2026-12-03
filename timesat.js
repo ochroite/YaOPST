@@ -4,11 +4,16 @@ var osm = "";
 function get_osm(catalogue_id) {
   // Attempt to get an osm value from the celestrack db
   //celestrak.org/NORAD/elements/gp.php?{QUERY}=VALUE[&FORMAT=VALUE]
-  https: url =
+  var url =
     "https://celestrak.org/NORAD/elements/gp.php?CATNR=" +
-    catalogue_id.toUpperCase() +
+    catalogue_id +
     "&FORMAT=JSON-PRETTY";
-  alert("Target url is: ", url);
+  alert(url);
+}
+
+function lookup_button() {
+  var textInput = document.getElementById("catalogue").value;
+  get_osm(textInput);
 }
 
 function editDelta(amount) {
@@ -26,3 +31,4 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 100);
+get_osm(25544);
