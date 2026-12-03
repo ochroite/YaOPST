@@ -18,10 +18,10 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
+    "satellite.js": "^7.2.0",
     "vite": "^8.4.1"
   },
   "dependencies": {
-    "leaflet": "^2.0.0-beta.5",
-    "satellite.js": "^7.2.0"
+    "leaflet": "^2.0.0-beta.5"
   }
 }
