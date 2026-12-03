@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Vite</title>
+  </head>
+  <body>
+    <div class="left-right">
+      <div id="map"></div>
+      <script type="module">
+        import { LeafletMap, TileLayer } from "leaflet";
+        import "leaflet/styles.css";
+        const map = new LeafletMap("map").setView(
+          [38.98315073028607, -76.94363119824187],
+          3,
+        );
+        new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+        import * as satellite from "satellite.js";
+      </script>
+      <div class="right">
+        <div class="left-right centre">
+          <button onclick="editDelta(-1000 * 60 * 60)"><<1hr</button>
+          <button onclick="editDelta(-1000 * 10 * 60)"><<10min</button>
+          <button onclick="editDelta(-1000 * 1 * 60)"><<1min</button>
+          <button onclick="resetDelta()" id="clock">Now</button>
+          <button onclick="editDelta(1000 * 1 * 60)">1min>></button>
+          <button onclick="editDelta(1000 * 10 * 60)">10min>></button>
+          <button onclick="editDelta(1000 * 60 * 60)">1hr>></button>
+        </div>
+      </div>
+    </div>
+    <script src="timesat.js"></script>
+  </body>
+</html>
