@@ -3,6 +3,8 @@ import * as satellite from 'satellite.js';
 var offset = 0;
 var omm = '';
 var positionAndVelocity;
+var lat;
+var lon;
 
 async function get_osm(catalogue_id) {
     // Attempt to get an osm value from the celestrack db
@@ -54,6 +56,25 @@ function last_pos() {
         new Date(Date.now() + offset)
     );
     console.log(positionAndVelocity['position']);
+
+    // Pulled from the sat.js example docs
+    const gmst = satellite.gstime(new Date(Date.now() + offset));
+    const positionGd = satellite.eciToGeodetic(
+        positionAndVelocity.position,
+        gmst
+    );
+
+    var tmp_lat = positionGd.latitude;
+    var tmp_lon = positionGd.longitude;
+
+    // Convert rad -> degrees to play well with leaflet
+    // In theory could be slightly different per browser, so I am pulling in my own pi. with more precision than what is probably needed
+    // Hoping this does not come back to bite me with weird type stuff.
+    const PI = 3.141592653589793238462643383279;
+    // rad*180/pi
+    lat = (tmp_lat * 180) / PI;
+    lon = (tmp_lon * 180) / PI;
+    console.log('Lat:', lat, 'Lon:', lon);
 }
 
 function lookup_button() {
