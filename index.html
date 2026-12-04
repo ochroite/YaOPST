@@ -12,17 +12,20 @@
     <div class="left-right">
       <div id="map"></div>
       <script type="module">
-        import { LeafletMap, TileLayer, Marker } from "leaflet";
+        import { LeafletMap, TileLayer, Marker, CircleMarker, LayerGroup } from "leaflet";
         import "leaflet/styles.css";
         const map = new LeafletMap("map").setView(
           [45, -74],
-          3,
+          5,
         );
         new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(map);
+
+        // Circle marker group
+        const circle_markers = new LayerGroup().addTo(map)
 
         const marker = new Marker([0, 0]).addTo(map);
 
@@ -33,8 +36,27 @@
             marker.setLatLng(coords);
             // Zoom in on sat location
             map.panTo(coords);
+            // add tracked trajectory marker
+            const cmk = new CircleMarker(coords, {radius: 2, color: 'red', weight: 1}).addTo(circle_markers);
         }
-        setInterval(set_loc, 1000);
+        function fast_forward_hours(hours){
+            // Fast forward x many hours from current time
+            resetDelta();
+            for (let i=0; i<360*hours; i++){
+                editDelta(10000);
+                last_pos();
+                set_loc();
+            }
+            resetDelta();
+            map.setZoom(4, { animate: true });
+        }
+        function clear_markers(){
+            // Clear circle markers
+            circle_markers.clearLayers();
+        }
+        window.clear_markers = clear_markers;
+        window.fast_forward_hours = fast_forward_hours;
+        setInterval(set_loc, 200);
 
 
       </script>
@@ -57,6 +79,7 @@
         </button>
         </div>
         <div class="left-right centre">
+            Quick: 
             <button onclick="get_osm('25544')">ISS</button>
             <button onclick="get_osm('48274')">Tiangong</button>
             <button onclick="get_osm('20580')">Hubble</button>
@@ -92,6 +115,19 @@
                 <tr></tr>
             </table>
         </p>
+      </div>
+      <br>
+      <div class="left-right centre">
+        Clear markers (Improves Preformance):
+        <button onclick="clear_markers()">Clear</button>
+      </div>
+      <div class="left-right centre">
+        Fast-forward: 
+        <button onclick="fast_forward_hours(0.333)">20 min</button>
+        <button onclick="fast_forward_hours(1)">1 hr</button>
+        <button onclick="fast_forward_hours(3)">3 hr</button>
+        <button onclick="fast_forward_hours(6)">6 hr</button>
+        <button onclick="fast_forward_hours(24)">1 day</button>
       </div>
     </div>
     <script src="timesat.js" type="module"></script>

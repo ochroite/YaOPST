@@ -122,7 +122,7 @@ updateClock();
 // Update the clock every 100ms
 setInterval(updateClock, 100);
 // Set to auto refresh location every 500ms
-setInterval(last_pos, 500);
+setInterval(last_pos, 200);
 get_osm(25544);
 
 
@@ -132,3 +132,4 @@ window.lookup_button = lookup_button;
 window.editDelta = editDelta;
 window.resetDelta = resetDelta;
 window.get_osm = get_osm;
+window.last_pos = last_pos;
