@@ -1,0 +1,25 @@
+#map {
+  width: 70%;
+  height: 95vh;
+  border-radius: 4px;
+}
+.right {
+  width: 30%;
+}
+.left-right {
+  display: flex;
+}
+.centre {
+  justify-content: center;
+}
+
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("assets/night-milky-way.jpg");
+  background-size: cover;
+  color: whitesmoke;
+}
+
+table, th, td {
+    padding: 6px;
+    border: 2px solid whitesmoke;
+}

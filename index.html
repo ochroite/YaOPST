@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>YaOPST!</title>
+    <script>
+    </script>
+  </head>
+  <body>
+    <div class="left-right">
+      <div id="map"></div>
+      <script type="module">
+        import { LeafletMap, TileLayer, Marker, CircleMarker, LayerGroup } from "leaflet";
+        import "leaflet/styles.css";
+        const map = new LeafletMap("map").setView(
+          [45, -74],
+          5,
+        );
+        new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+
+        // Circle marker group
+        const circle_markers = new LayerGroup().addTo(map)
+
+        const marker = new Marker([0, 0]).addTo(map);
+
+        // Note to self: localstorage only accepts strs. Anything will be converted, so you need to parse
+        function set_loc(){
+            const coords = [parseFloat(localStorage['lat']), parseFloat(localStorage['lon'])]
+            // console.log("DEBUG COORDS", coords)
+            marker.setLatLng(coords);
+            // Zoom in on sat location
+            map.panTo(coords);
+            // add tracked trajectory marker
+            // Add l+r for ease of viewing and coherence in far zoom
+            for (let i=-1; i<2; i++){
+                const tmp_coord = [coords[0], coords[1]+360*i]
+                const cmk = new CircleMarker(tmp_coord, {radius: 4, color: 'red', weight: 2}).addTo(circle_markers);
+                // Add time to tracker
+                cmk.bindTooltip(getClock());
+
+            }
+        }
+        function fast_forward_hours(hours){
+            // Fast forward x many hours from current time
+            resetDelta();
+            for (let i=0; i<360*hours; i++){
+                editDelta(10000);
+                last_pos();
+                set_loc();
+            }
+            resetDelta();
+            map.setZoom(4, { animate: true });
+        }
+        function clear_markers(){
+            // Clear circle markers
+            circle_markers.clearLayers();
+        }
+        window.clear_markers = clear_markers;
+        window.fast_forward_hours = fast_forward_hours;
+        setInterval(set_loc, 200);
+
+
+      </script>
+      <div class="right">
+        <div class="left-right centre">
+          <button onclick="editDelta(-1000 * 60 * 60)">&lt;&lt;1hr</button>
+          <button onclick="editDelta(-1000 * 10 * 60)">&lt;&lt;10min</button>
+          <button onclick="editDelta(-1000 * 1 * 60)">&lt;&lt;1min</button>
+          <button onclick="resetDelta()" id="clock">Now</button>
+          <button onclick="editDelta(1000 * 1 * 60)">1min&gt;&gt;</button>
+          <button onclick="editDelta(1000 * 10 * 60)">10min&gt;&gt;</button>
+          <button onclick="editDelta(1000 * 60 * 60)">1hr&gt;&gt;</button>
+        </div>
+        <br>
+        <div class="left-right centre">
+        <label for="catalogue">NORAD ID:</label><br>
+        <input type="text" id="catalogue">
+        <button onclick="lookup_button()">
+            Search
+        </button>
+        </div>
+        <div class="left-right centre">
+            Quick: 
+            <button onclick="get_osm('25544')">ISS</button>
+            <button onclick="get_osm('48274')">Tiangong</button>
+            <button onclick="get_osm('20580')">Hubble</button>
+            
+        </div>
+        <br><br>
+        <div id="dataPanel" class="left-right centre">
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Data point</th>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td id="t-name"></td>
+                </tr>
+                <tr>
+                    <td>NORAD ID</td>
+                    <td id="t-norad"></td>
+                </tr>
+                <tr>
+                    <td>Inrnl. ID</td>
+                    <td id="t-intr"></td>
+                </tr>
+                <tr>
+                    <td>Inclination</td>
+                    <td id="t-incl"></td>
+                </tr>
+                <tr>
+                    <td>Eccetricity</td>
+                    <td id="t-eccent"></td>
+                </tr>
+                <tr></tr>
+            </table>
+        </p>
+      </div>
+      <br>
+      <div class="left-right centre">
+        Clear markers (Improves Preformance):
+        <button onclick="clear_markers()">Clear</button>
+      </div>
+      <div class="left-right centre">
+        Fast-forward: 
+        <button onclick="fast_forward_hours(0.333)">20 min</button>
+        <button onclick="fast_forward_hours(1)">1 hr</button>
+        <button onclick="fast_forward_hours(3)">3 hr</button>
+        <button onclick="fast_forward_hours(6)">6 hr</button>
+        <button onclick="fast_forward_hours(24)">1 day</button>
+      </div>
+      <div class="left-right centre">
+        <p style="text-align: center;">Long time frames may slow computer preformance. </p>
+      </div>
+    </div>
+    <script src="timesat.js" type="module"></script>
+  </body>
+</html>
