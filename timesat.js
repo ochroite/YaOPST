@@ -46,6 +46,15 @@ async function get_osm(catalogue_id) {
     }
 }
 
+function update_table() {
+    // Updates the data table from the celesetrack data
+    document.getElementById('t-name').textContent = omm[0]['OBJECT_NAME'];
+    document.getElementById('t-norad').textContent = omm[0]['NORAD_CAT_ID'];
+    document.getElementById('t-intr').textContent = omm[0]['OBJECT_ID'];
+    document.getElementById('t-incl').textContent = omm[0]['INCLINATION'];
+    document.getElementById('t-eccent').textContent = omm[0]['ECCENTRICITY'];
+}
+
 function last_pos() {
     // Get the current position for the timestamp and the omm data provided
     // Similear to the documentation for sattelite.js
@@ -75,6 +84,14 @@ function last_pos() {
     lat = (tmp_lat * 180) / PI;
     lon = (tmp_lon * 180) / PI;
     console.log('Lat:', lat, 'Lon:', lon);
+
+    // Save lat-lon to localstorage for leaflet to take in seperate script
+    // Weird issues when use the setter, so mannualy setting
+    localStorage['lat'] = lat;
+    localStorage['lon'] = lon;
+
+    // Update the data table
+    update_table();
 }
 
 function lookup_button() {

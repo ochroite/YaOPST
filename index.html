@@ -12,7 +12,7 @@
     <div class="left-right">
       <div id="map"></div>
       <script type="module">
-        import { LeafletMap, TileLayer } from "leaflet";
+        import { LeafletMap, TileLayer, Marker } from "leaflet";
         import "leaflet/styles.css";
         const map = new LeafletMap("map").setView(
           [45, -74],
@@ -23,7 +23,20 @@
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(map);
-        import * as satellite from "satellite.js";
+
+        const marker = new Marker([0, 0]).addTo(map);
+
+        // Note to self: localstorage only accepts strs. Anything will be converted, so you need to parse
+        function set_loc(){
+            const coords = [parseFloat(localStorage['lat']), parseFloat(localStorage['lon'])]
+            console.log("DEBUG COORDS", coords)
+            marker.setLatLng(coords);
+            // Zoom in on sat location
+            map.panTo(coords);
+        }
+        setInterval(set_loc, 1000);
+
+
       </script>
       <div class="right">
         <div class="left-right centre">
@@ -35,14 +48,44 @@
           <button onclick="editDelta(1000 * 10 * 60)">10min&gt;&gt;</button>
           <button onclick="editDelta(1000 * 60 * 60)">1hr&gt;&gt;</button>
         </div>
+        <br>
         <div class="left-right centre">
-        <label for="catalogue">NORAD Catalogue ID:</label><br>
+        <label for="catalogue">NORAD ID:</label><br>
         <input type="text" id="catalogue">
         <button onclick="lookup_button()">
             Search
         </button>
         </div>
-        <p id="dataPanel"></p>
+        <br><br>
+        <div id="dataPanel" class="left-right centre">
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Data point</th>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td id="t-name"></td>
+                </tr>
+                <tr>
+                    <td>NORAD ID</td>
+                    <td id="t-norad"></td>
+                </tr>
+                <tr>
+                    <td>Inrnl. ID</td>
+                    <td id="t-intr"></td>
+                </tr>
+                <tr>
+                    <td>Inclination</td>
+                    <td id="t-incl"></td>
+                </tr>
+                <tr>
+                    <td>Eccetricity</td>
+                    <td id="t-eccent"></td>
+                </tr>
+                <tr></tr>
+            </table>
+        </p>
       </div>
     </div>
     <script src="timesat.js" type="module"></script>
