@@ -32,12 +32,19 @@
         // Note to self: localstorage only accepts strs. Anything will be converted, so you need to parse
         function set_loc(){
             const coords = [parseFloat(localStorage['lat']), parseFloat(localStorage['lon'])]
-            console.log("DEBUG COORDS", coords)
+            // console.log("DEBUG COORDS", coords)
             marker.setLatLng(coords);
             // Zoom in on sat location
             map.panTo(coords);
             // add tracked trajectory marker
-            const cmk = new CircleMarker(coords, {radius: 2, color: 'red', weight: 1}).addTo(circle_markers);
+            // Add l+r for ease of viewing and coherence in far zoom
+            for (let i=-2; i<3; i++){
+                const tmp_coord = [coords[0], coords[1]+360*i]
+                const cmk = new CircleMarker(tmp_coord, {radius: 4, color: 'red', weight: 2}).addTo(circle_markers);
+                // Add time to tracker
+                cmk.bindTooltip(getClock());
+
+            }
         }
         function fast_forward_hours(hours){
             // Fast forward x many hours from current time
@@ -128,6 +135,9 @@
         <button onclick="fast_forward_hours(3)">3 hr</button>
         <button onclick="fast_forward_hours(6)">6 hr</button>
         <button onclick="fast_forward_hours(24)">1 day</button>
+      </div>
+      <div class="left-right centre">
+        <p style="text-align: center;">Long time frames may slow computer preformance. </p>
       </div>
     </div>
     <script src="timesat.js" type="module"></script>

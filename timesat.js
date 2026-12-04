@@ -112,12 +112,16 @@ function resetDelta() {
 function updateClock() {
     // Update the clock on screen with the delta and current time.
     const now = new Date(Date.now() + offset);
-    document.getElementById('clock').textContent = now
-        .toTimeString()
-        .slice(0, 8);
+    document.getElementById('clock').textContent = getClock()
     now.toLocaleTimeString();
 }
 
+function getClock() {
+    // Returns the clock string
+    const now = new Date(Date.now() + offset);
+    return now.toTimeString().slice(0, 8);
+
+}
 updateClock();
 // Update the clock every 100ms
 setInterval(updateClock, 100);
@@ -133,3 +137,5 @@ window.editDelta = editDelta;
 window.resetDelta = resetDelta;
 window.get_osm = get_osm;
 window.last_pos = last_pos;
+
+window.getClock = getClock;
