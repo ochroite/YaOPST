@@ -131,3 +131,4 @@ get_osm(25544);
 window.lookup_button = lookup_button;
 window.editDelta = editDelta;
 window.resetDelta = resetDelta;
+window.get_osm = get_osm;
