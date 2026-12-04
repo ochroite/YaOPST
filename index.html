@@ -38,7 +38,7 @@
             map.panTo(coords);
             // add tracked trajectory marker
             // Add l+r for ease of viewing and coherence in far zoom
-            for (let i=-2; i<3; i++){
+            for (let i=-1; i<2; i++){
                 const tmp_coord = [coords[0], coords[1]+360*i]
                 const cmk = new CircleMarker(tmp_coord, {radius: 4, color: 'red', weight: 2}).addTo(circle_markers);
                 // Add time to tracker
