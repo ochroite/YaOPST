@@ -38,7 +38,7 @@ npm install
 ```
 #### To run
 ```
-npx vite build
+npx vite dev
 ```
 
 
